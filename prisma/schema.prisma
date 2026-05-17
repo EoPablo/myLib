@@ -1,10 +1,22 @@
 generator client {
   provider = "prisma-client-js"
+  engineType = "binary"
 }
 
 datasource db {
   provider  = "postgresql"
-  url  	    = env("DATABASE_URL")
+}
+
+model Users {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+  avatar String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  createdBooks Book[] @relation("UserBooks")
 }
 
 enum BookStatus {
@@ -12,7 +24,6 @@ enum BookStatus {
   READ         @map("lido")
   WANT_TO_READ @map("quero_ler")
 }
-
 model Book {
   id String @id @default(uuid())
   name String
@@ -20,4 +31,7 @@ model Book {
   status BookStatus @default(WANT_TO_READ)
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
+
+  user Users @relation("UserBooks", fields: [userId], references: [id])
+  userId String
 }
