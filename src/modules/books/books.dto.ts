@@ -17,6 +17,11 @@ export class BooksRequestDTO {
   @IsEnum(BookStatus)
   @IsNotEmpty()
   status!: BookStatus
+
+  @ApiProperty({ description: 'ID of the user who owns the book' })
+  @IsString()
+  @IsNotEmpty()
+  userId!: string
 }
 
 export class BookListItemDTO {
