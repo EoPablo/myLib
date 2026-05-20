@@ -3,9 +3,10 @@ import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { BooksModule } from './modules/books/books.module'
 import { PrismaService } from './prisma.service'
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
-  imports: [BooksModule],
+  imports: [BooksModule, UsersModule],
   controllers: [AppController],
   providers: [AppService, PrismaService],
 })
